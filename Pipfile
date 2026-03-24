@@ -1,0 +1,23 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+psycopg2-binary = "*"
+psycopg = {extras = ["binary", "pool"], version = "*"}
+shapely = "*"
+psycopg2 = "*"
+dotenv = "*"
+fastmcp = "*"
+mcp = "*"
+pydantic = "*"
+python-dotenv = "*"
+httpx = "*"
+filetype = "*"
+
+[dev-packages]
+
+[requires]
+python_version = "3.10"
+python_full_version = "3.10.13"

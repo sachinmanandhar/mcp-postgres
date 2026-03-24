@@ -1,0 +1,95 @@
+# MCP PostgreSQL Server - systemd service unit
+# =============================================================
+#
+# This service unit runs the MCP PostgreSQL server as a system daemon.
+# It connects to the PostgreSQL database and exposes MCP tools via HTTP.
+#
+# INSTALLATION:
+#   1. Copy to /etc/systemd/system/mcp-postgres.service
+#   2. Create environment file: /etc/mcp-postgres/env
+#   3. Enable and start:
+#      sudo systemctl daemon-reload
+#      sudo systemctl enable mcp-postgres
+#      sudo systemctl start mcp-postgres
+#
+# MANAGEMENT:
+#   Status:  sudo systemctl status mcp-postgres
+#   Logs:    sudo journalctl -u mcp-postgres -f
+#   Restart: sudo systemctl restart mcp-postgres
+#
+# =============================================================
+
+[Unit]
+Description=MCP PostgreSQL Server
+Documentation=https://github.com/your-org/mcp-postgres
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+# Service type: simple means systemd expects the process to stay in foreground
+Type=simple
+
+# User and group to run the service
+# Option 1: Use www-data (nginx runs as this user)
+User=www-data
+Group=www-data
+# Option 2: Create dedicated user with: useradd --system --no-create-home mcp
+# User=mcp
+# Group=mcp
+
+# Working directory - where the MCP server code is installed
+WorkingDirectory=/opt/mcp-postgres
+
+# Command to start the server
+# Uses the virtual environment's Python interpreter
+# Runs in HTTP mode on localhost:8080 (nginx proxies to this)
+ExecStart=/opt/mcp-postgres/.venv/bin/python -m mcp_postgres --mode http --host 127.0.0.1 --port 8080
+
+# Environment variables (inline - use for quick testing)
+# IMPORTANT: Change these values for your deployment!
+# Environment=POSTGRES_HOST=localhost
+# Environment=POSTGRES_DATABASE=ExploreNepal
+# Environment=POSTGRES_USER=mcp_user
+# Environment=POSTGRES_PASSWORD=CHANGEME
+# Environment=MCP_AUTH_TOKEN=CHANGEME
+
+# Environment file (recommended for production)
+# Create /etc/mcp-postgres/env with the following content:
+#   POSTGRES_HOST=localhost
+#   POSTGRES_DATABASE=ExploreNepal
+#   POSTGRES_USER=mcp_user
+#   POSTGRES_PASSWORD=your_secure_password
+#   MCP_AUTH_TOKEN=your_generated_token
+EnvironmentFile=/etc/mcp-postgres/env
+
+# Restart configuration
+# always: restart on any exit (clean, error, signal)
+Restart=always
+RestartSec=5
+
+# Stop timeout - give the server time to close database connections
+TimeoutStopSec=10
+
+# Limit file descriptors (one per database connection + overhead)
+LimitNOFILE=65536
+
+# Security hardening
+# Protect system directories
+ProtectSystem=strict
+ProtectHome=true
+# Private /tmp to prevent information leakage
+PrivateTmp=true
+# No new privileges after exec
+NoNewPrivileges=true
+# Read-only except for specific paths
+ReadWritePaths=/var/log
+
+# Logging
+# All output goes to journald (stderr is captured)
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=mcp-postgres
+
+[Install]
+# Start on multi-user target (normal boot, no GUI required)
+WantedBy=multi-user.target

@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "postgres": {
+      "command": "E:\\projects\\thimi_tech_projects\\exploreNepal\\explore-nepali-api\\mcp-postgres\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-m",
+        "mcp_postgres"
+      ],
+      "env": {
+        "POSTGRES_HOST": "localhost",
+        "POSTGRES_PORT": "5432",
+        "POSTGRES_DB": "ExploreNepalNew",
+        "POSTGRES_USER": "postgres",
+        "POSTGRES_PASSWORD": "postgres",
+	"DJANGO_MEDIA_ROOT": "E:\\projects\\thimi_tech_projects\\exploreNepal\\explore-nepali-api\\media"
+      }
+    }
+  },
+  "preferences": {
+    "sidebarMode": "chat",
+    "coworkScheduledTasksEnabled": false
+  }
+}

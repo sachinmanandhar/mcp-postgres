@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "postgres": {
+      "command": "python",
+      "args": ["-m", "mcp_postgres"],
+      "cwd": "E:/projects/thimi_tech_projects/exploreNepal/explore-nepali-api/mcp-postgres",
+      "env": {
+        "POSTGRES_HOST": "localhost",
+        "POSTGRES_DATABASE": "ExploreNepalNew",
+        "POSTGRES_USER": "postgres",
+        "POSTGRES_PASSWORD": "postgres"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "postgres": {
+      "command": "python",
+      "args": ["-m", "mcp_postgres"],
+      "env": {
+        "POSTGRES_HOST": "${POSTGRES_HOST:-localhost}",
+        "POSTGRES_DB": "${POSTGRES_DB:-ExploreNepalNew}",
+        "POSTGRES_USER": "${POSTGRES_USER:-postgres}",
+        "POSTGRES_PASSWORD": "${postgres}"
+      }
+    }
+  }
+}
